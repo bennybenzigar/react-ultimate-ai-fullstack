@@ -5,6 +5,8 @@ import healthRoutes from "./routes/health.routes.js";
 import projectRoutes from "./routes/project.routes.js";
 import { success } from "zod";
 import { errorHandler } from "./middleware/error.middleware.js";
+import authRoutes from "./routes/auth.routes.js";
+import cookieParser from "cookie-parser";
 const app:Express =express()
 
 // security headers
@@ -36,10 +38,14 @@ app.use(
 // parse incomming josn
 app.use(express.json({limit:"1mb"}))
 
+app.use(cookieParser())
+
 // Api routes
 app.use("/api/health", healthRoutes)
 
 app.use('/api/projects', projectRoutes)
+
+app.use("/api/auth", authRoutes)
 // Root endponts
 app.get("/", (_req, res)=>{
     res.json({
