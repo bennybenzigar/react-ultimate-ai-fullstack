@@ -2,8 +2,8 @@
 import dns from "node:dns"
 
 // Use the working ISP DNS server before connecting to MongoDB.
-dns.setServers(["103.199.160.80"])
-
+dns.setServers(["8.8.8.8"])
+// (103.170.55.30/32
 import "dotenv/config"
 
 import app from "./app.js"

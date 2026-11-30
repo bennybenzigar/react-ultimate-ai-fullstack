@@ -1,4 +1,4 @@
-import "./LoadingSpinner.css";
+import "./spinner.css";
 
 interface LoadingSpinnerProps {
   message?: string;

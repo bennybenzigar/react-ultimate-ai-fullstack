@@ -1,7 +1,8 @@
-import { useUser } from "../context/useUser";
+import { useAppSelector } from "../hooks/reduxHooks";
+import LogoutButton from "./auth/LogoutButton";
 
 function Header() {
-  const { user } = useUser();
+  const user  = useAppSelector((state)=>state.auth.user)
 
   return (
     <header className="dashboard-header">
@@ -13,9 +14,10 @@ function Header() {
       <div className="header-actions">
         <button className="notification-button">♧</button>
 
-        <div className="header-avatar">{user.name[0]}</div>
-        <div>{user.role}</div>
+        <div className="header-avatar">{user?.name}</div>
+        <div>{user?.role}</div>
       </div>
+      <LogoutButton/>
     </header>
   );
 }

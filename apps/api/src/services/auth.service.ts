@@ -71,15 +71,33 @@ export async function authenticateUser(
   email: string,
   password: string,
 ): Promise<PublicUser | null> {
+
+  const normalizedEmail= email.trim().toLowerCase()
+    // passwordHash has select: false in the User model.
+  // Explicitly include it in this query.
   const user = await User.findOne({
-    email: email.toLowerCase(),
+    email: normalizedEmail,
   }).select("+passwordHash");
 
   if (!user || !user.isActive) {
     return null;
   }
 
-  const passwordMatch = await bcrypt.compare(password, user.password);
+
+
+  // prevent bcrypt from recieving undefined
+
+  if(typeof user.passwordHash !=='string'|| user.passwordHash.length==0){
+    console.error(
+       "Login failed: passwordHash is missing for user:",
+       user._id.toSting()
+    )
+    return null
+
+  }
+
+
+  const passwordMatch = await bcrypt.compare(password, user.passwordHash);
 
   if (!passwordMatch) {
     return null;
